@@ -1,26 +1,289 @@
 @import "tailwindcss";
 
+/* Dark mode follows a `.dark` class on <html> (set before first paint in layout.tsx). */
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* ---------- Color tokens (same design language as joeluciano.vercel.app) ---------- */
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  /* Day: warm sunlight */
+  --fg: #0b2340;
+  --fg-muted: #2f4b6b;
+  --surface: rgb(255 255 255 / 0.6);
+  --surface-strong: rgb(255 255 255 / 0.82);
+  --line: rgb(11 35 64 / 0.12);
+  --primary: #0b2340;
+  --on-primary: #ffffff;
+  --link: #0a4a85;
+  --glow: #f6a13a;
+  --glow-soft: rgb(246 161 58 / 0.35);
+  --gold: #7c2d12;
+  --danger: #b42318;
+  --ok: #087443;
+  color-scheme: light;
+}
+
+.dark {
+  /* Night: deep space + moonlight */
+  --fg: #eef2ff;
+  --fg-muted: #b3bddb;
+  --surface: rgb(12 16 38 / 0.6);
+  --surface-strong: rgb(16 21 48 / 0.85);
+  --line: rgb(201 216 255 / 0.14);
+  --primary: #c9d8ff;
+  --on-primary: #060814;
+  --link: #a9c1ff;
+  --glow: #c9d8ff;
+  --glow-soft: rgb(201 216 255 / 0.25);
+  --gold: #f3d27a;
+  --danger: #ffb4a8;
+  --ok: #7ee2b0;
+  color-scheme: dark;
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-fg: var(--fg);
+  --color-muted: var(--fg-muted);
+  --color-surface: var(--surface);
+  --color-surface-strong: var(--surface-strong);
+  --color-line: var(--line);
+  --color-primary: var(--primary);
+  --color-on-primary: var(--on-primary);
+  --color-link: var(--link);
+  --color-glow: var(--glow);
+  --color-glow-soft: var(--glow-soft);
+  --color-gold: var(--gold);
+  --color-danger: var(--danger);
+  --color-ok: var(--ok);
+
+  --font-sans: "Segoe UI", system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif;
+  --font-mono: ui-monospace, "Cascadia Code", "SF Mono", Menlo, Consolas, monospace;
+
+  --text-display: clamp(2.6rem, 7.5vw, 5.75rem);
+  --text-display--line-height: 0.95;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+/* ---------- Base ---------- */
+html {
+  background: #060814;
+  -webkit-text-size-adjust: 100%;
+}
+html:not(.dark) {
+  background: #9fd2f2;
+}
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+body {
+  color: var(--fg);
+  font-family: var(--font-sans);
+}
+::selection {
+  background: var(--glow);
+  color: #060814;
+}
+:focus-visible {
+  outline: 2px solid var(--link);
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+
+@layer components {
+  .glass {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    backdrop-filter: blur(14px) saturate(140%);
+    -webkit-backdrop-filter: blur(14px) saturate(140%);
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+/* Search match highlight */
+mark {
+  background: var(--glow-soft);
+  color: inherit;
+  border-radius: 4px;
+  padding: 0 2px;
+  box-shadow: inset 0 -2px 0 var(--glow);
+}
+
+/* ---------- Static sky (pure CSS: no canvas, no JS) ---------- */
+.sky,
+.sky::before,
+.sky::after {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+}
+.sky {
+  /* Sun/moon: peeks from the top-right corner on phones, sits below the navbar on larger screens. */
+  --orb-x: calc(100% + 0.25rem);
+  --orb-y: -0.25rem;
+  --orb-r: 3rem;
+  z-index: -1;
+  background:
+    radial-gradient(circle at var(--orb-x) var(--orb-y), rgb(255 236 170 / 0.95) 0 var(--orb-r), rgb(255 210 120 / 0.45) calc(var(--orb-r) + 0.2rem), transparent 18rem),
+    linear-gradient(180deg, #74bdea 0%, #a9d8f4 45%, #e3f2fb 78%, #fbeed6 100%);
+}
+@media (min-width: 768px) {
+  .sky {
+    --orb-x: calc(100% - 7rem);
+    --orb-y: 9.5rem;
+    --orb-r: 3.2rem;
+  }
+}
+/* Soft clouds (day) */
+.sky::before {
+  content: "";
+  background:
+    radial-gradient(ellipse 14rem 3.2rem at 18% 22%, rgb(255 255 255 / 0.75), transparent 70%),
+    radial-gradient(ellipse 10rem 2.4rem at 24% 19%, rgb(255 255 255 / 0.6), transparent 70%),
+    radial-gradient(ellipse 18rem 3.6rem at 70% 38%, rgb(255 255 255 / 0.55), transparent 70%),
+    radial-gradient(ellipse 12rem 2.6rem at 40% 70%, rgb(255 255 255 / 0.45), transparent 70%);
+  transition: opacity 0.6s ease;
+}
+/* Night layer: deep gradient, moon glow and two tiled star fields */
+.sky::after {
+  content: "";
+  opacity: 0;
+  transition: opacity 0.6s ease;
+  background:
+    radial-gradient(circle at var(--orb-x) var(--orb-y), #f4f6ff 0 calc(var(--orb-r) * 0.8), rgb(201 216 255 / 0.3) calc(var(--orb-r) * 0.8 + 0.2rem), transparent 16rem),
+    radial-gradient(1.5px 1.5px at 20px 30px, #fff, transparent),
+    radial-gradient(1px 1px at 120px 80px, #dfe6ff, transparent),
+    radial-gradient(1.5px 1.5px at 200px 160px, #f3d27a, transparent),
+    radial-gradient(1px 1px at 60px 190px, #fff, transparent),
+    radial-gradient(1px 1px at 170px 40px, #fff, transparent),
+    linear-gradient(180deg, #03050d 0%, #070b1f 55%, #0e1334 100%);
+  background-size:
+    auto,
+    230px 230px,
+    230px 230px,
+    310px 310px,
+    310px 310px,
+    270px 270px,
+    auto;
+}
+.dark .sky::before {
+  opacity: 0;
+}
+.dark .sky::after {
+  opacity: 1;
+}
+
+/* Theme cross-fade only while switching (class added for ~700ms). */
+html.theme-switching,
+html.theme-switching *,
+html.theme-switching *::before,
+html.theme-switching *::after {
+  transition:
+    color 0.6s ease,
+    background-color 0.6s ease,
+    border-color 0.6s ease,
+    opacity 0.6s ease !important;
+}
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+::view-transition-new(root) {
+  z-index: 2;
+}
+
+/* ---------- Sun / moon toggle (CSS-only morph) ---------- */
+.toggle-core,
+.toggle-shadow,
+.toggle-rays {
+  transform-origin: 12px 12px;
+  transition:
+    transform 0.6s cubic-bezier(0.34, 1.4, 0.64, 1),
+    opacity 0.4s ease;
+}
+.toggle-core {
+  transform: scale(0.55);
+}
+.toggle-shadow {
+  transform: translate(13px, -7px);
+}
+.dark .toggle-core {
+  transform: scale(1);
+}
+.dark .toggle-shadow {
+  transform: none;
+}
+.dark .toggle-rays {
+  transform: rotate(-90deg) scale(0.4);
+  opacity: 0;
+}
+
+/* Entrance */
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+}
+.rise {
+  animation: rise 0.8s cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation-delay: var(--d, 0ms);
+}
+
+/* "No" answer: briefly pulse the escalation card */
+@keyframes attention {
+  0%,
+  100% {
+    box-shadow: 0 0 0 0 transparent;
+  }
+  40% {
+    box-shadow: 0 0 0 6px var(--glow-soft);
+  }
+}
+.attention {
+  animation: attention 1.2s ease 2;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* ---------- Print: clean black-on-white checklist ---------- */
+@media print {
+  :root,
+  .dark {
+    --fg: #000;
+    --fg-muted: #333;
+    --surface: #fff;
+    --surface-strong: #fff;
+    --line: #bbb;
+    --primary: #000;
+    --on-primary: #fff;
+    --link: #000;
+    --gold: #000;
+    --ok: #087443;
+    color-scheme: light;
+  }
+  html,
+  html:not(.dark) {
+    background: #fff;
+  }
+  .sky,
+  .no-print {
+    display: none !important;
+  }
+  .glass {
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+    box-shadow: none;
+  }
+  li,
+  section {
+    break-inside: avoid;
+  }
 }
