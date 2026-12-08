@@ -1,5 +1,7 @@
 # IT Fix Guide v2
 
+**Live:** https://it-fix-guide-v2.vercel.app
+
 Simple step-by-step fixes for common IT problems (Wi-Fi, printers, passwords, email, slow PCs, hardware, software), plus **when to ask IT for help**. Written from real IT support work.
 
 This is the coded version of my original [IT Troubleshooting Guide](https://joeconluciano-cmd.github.io/it-fix-guide/), rebuilt with the same design language as my [portfolio](https://joeluciano.vercel.app).
