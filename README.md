@@ -1,36 +1,56 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# IT Fix Guide v2
 
-## Getting Started
+Simple step-by-step fixes for common IT problems (Wi-Fi, printers, passwords, email, slow PCs, hardware, software), plus **when to ask IT for help**. Written from real IT support work.
 
-First, run the development server:
+This is the coded version of my original [IT Troubleshooting Guide](https://joeconluciano-cmd.github.io/it-fix-guide/), rebuilt with the same design language as my [portfolio](https://joeluciano.vercel.app).
+
+![Home, night theme](docs/screenshots/home-dark.png)
+
+## Features
+
+- **Instant search** with highlighted matches. Press <kbd>/</kbd> to jump to search and <kbd>Esc</kbd> to clear it.
+- **Category filters** with live counts.
+- **A page for every guide** (`/guides/<slug>`), each with its own title, description, social preview image and HowTo structured data for search engines.
+- **Checklist steps** with progress and reset, plus a one-click **Copy** button for commands like `ipconfig /flushdns`.
+- **"Did this fix it?"**: answering "No" points you to the "Ask IT for help if" card.
+- **Print-friendly**: the Print button gives a clean black-on-white checklist.
+- **Day and night themes** with a sun/moon toggle, glass cards and a CSS-only sky (no canvas, no heavy JavaScript).
+- Accessible: keyboard friendly, visible focus, skip link, reduced-motion support, WCAG AA contrast.
+- **Lighthouse:** 97 / 100 / 100 / 100 on mobile and 100 on all four on desktop.
+
+| Guide page (day) | Mobile |
+| --- | --- |
+| ![Guide page](docs/screenshots/guide-light.png) | ![Mobile](docs/screenshots/mobile-guide.png) |
+
+## Tech stack
+
+Next.js (App Router, fully static), TypeScript, Tailwind CSS v4, lucide-react.
+
+## Edit the guides
+
+All content lives in two files:
+
+- `src/data/guides.ts`: the guides. Copy an entry to add a new one. Wrap commands in `backticks` to get a Copy button.
+- `src/data/site.ts`: the site name, heading, disclaimer and links.
+
+The home page, guide pages, sitemap and preview images update automatically.
+
+## Run locally
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open http://localhost:3000.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Deploy
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+1. On [vercel.com](https://vercel.com), choose **Add New → Project** and import this repository.
+2. Keep the default settings and click **Deploy**.
 
-## Learn More
+No environment variables are needed: the site reads its own Vercel URL for links and the sitemap. To use a custom domain, set `NEXT_PUBLIC_SITE_URL` (for example `https://example.com`).
 
-To learn more about Next.js, take a look at the following resources:
+---
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+These steps are general guidance. Always follow your own organization's IT policy first.
