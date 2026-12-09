@@ -5,6 +5,8 @@
  *
  * In steps, wrap a command in `backticks` to show it as code with a Copy button.
  */
+import { guidesTl } from "./guides.tl";
+
 export const categories = ["Network", "Printer", "Account", "Email", "Slow PC", "Hardware", "Software"] as const;
 export type Category = (typeof categories)[number];
 
@@ -232,4 +234,20 @@ export const guides: Guide[] = [
 
 export function getGuide(slug: string) {
   return guides.find((g) => g.slug === slug);
+}
+
+/** Guides in the chosen language. Tagalog pages still match English search words. */
+export function localizeGuides(lang: "en" | "tl"): Guide[] {
+  if (lang === "en") return guides;
+  return guides.map((g) => {
+    const t = guidesTl[g.slug];
+    if (!t || t.steps.length !== g.steps.length) {
+      throw new Error(`Tagalog translation for "${g.slug}" is missing or has a different number of steps.`);
+    }
+    return { ...g, title: t.title, steps: t.steps, escalate: t.escalate, keywords: `${t.keywords} ${g.keywords} ${g.title}` };
+  });
+}
+
+export function getLocalizedGuide(lang: "en" | "tl", slug: string) {
+  return localizeGuides(lang).find((g) => g.slug === slug);
 }
