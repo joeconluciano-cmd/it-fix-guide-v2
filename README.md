@@ -10,6 +10,7 @@ This is the coded version of my original [IT Troubleshooting Guide](https://joec
 
 ## Features
 
+- **English and Tagalog**: every page has a Tagalog version under `/tl` (for example `/tl/guides/printer-offline`), with a language switch in the navbar. Tagalog search also understands English words.
 - **Instant search** with highlighted matches. Press <kbd>/</kbd> to jump to search and <kbd>Esc</kbd> to clear it.
 - **Category filters** with live counts.
 - **A page for every guide** (`/guides/<slug>`), each with its own title, description, social preview image and HowTo structured data for search engines.
@@ -33,9 +34,11 @@ Next.js (App Router, fully static), TypeScript, Tailwind CSS v4, lucide-react.
 All content lives in two files:
 
 - `src/data/guides.ts`: the guides. Copy an entry to add a new one. Wrap commands in `backticks` to get a Copy button.
-- `src/data/site.ts`: the site name, heading, disclaimer and links.
+- `src/data/guides.tl.ts`: the Tagalog translation of each guide (same number of steps; the build stops if they don't match).
+- `src/data/i18n.ts`: the interface text (heading, buttons, labels) in English and Tagalog.
+- `src/data/site.ts`: the site name and links.
 
-The home page, guide pages, sitemap and preview images update automatically.
+The home page, guide pages, sitemap, preview images and `/guides.json` (a list of all guides that the chatbot on my portfolio reads) update automatically.
 
 ## Run locally
 
