@@ -19,6 +19,7 @@
   --gold: #7c2d12;
   --danger: #b42318;
   --ok: #087443;
+  --chat-bg: #eef6fc;
   color-scheme: light;
 }
 
@@ -37,6 +38,7 @@
   --gold: #f3d27a;
   --danger: #ffb4a8;
   --ok: #7ee2b0;
+  --chat-bg: #0b1030;
   color-scheme: dark;
 }
 
@@ -286,4 +288,18 @@ html.theme-switching *::after {
   section {
     break-inside: avoid;
   }
+}
+
+/* Chat window pop-in */
+@keyframes chat-pop {
+  from {
+    opacity: 0;
+    transform: translateY(16px) scale(0.97);
+  }
+}
+.chat-pop {
+  /* Nearly solid so the page behind doesn't compete with the messages. */
+  background: var(--chat-bg);
+  transform-origin: bottom right;
+  animation: chat-pop 0.35s cubic-bezier(0.22, 1, 0.36, 1);
 }

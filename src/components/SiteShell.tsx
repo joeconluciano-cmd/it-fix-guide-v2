@@ -2,6 +2,7 @@ import type { ReactNode } from "react";
 import { dict, type Lang } from "@/data/i18n";
 import { Header } from "./Header";
 import { Footer } from "./Footer";
+import { ChatWidget } from "./chat/ChatWidget";
 
 /** Header, main and footer for one language; `lang` marks the Tagalog section for screen readers and search engines. */
 export function SiteShell({ lang, children }: { lang: Lang; children: ReactNode }) {
@@ -16,6 +17,7 @@ export function SiteShell({ lang, children }: { lang: Lang; children: ReactNode 
       <Header lang={lang} />
       <main id="main">{children}</main>
       <Footer lang={lang} />
+      <ChatWidget lang={lang} />
     </div>
   );
 }
