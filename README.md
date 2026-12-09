@@ -11,6 +11,7 @@ This is the coded version of my original [IT Troubleshooting Guide](https://joec
 ## Features
 
 - **English and Tagalog**: every page has a Tagalog version under `/tl` (for example `/tl/guides/printer-offline`), with a language switch in the navbar. Tagalog search also understands English words.
+- **AI assistant** (chat bubble, bottom-right): describe the problem in English or Tagalog and it gives the first steps, when to ask IT, and a link to the right guide. It answers only from these guides. Uses the Google Gemini free tier.
 - **Instant search** with highlighted matches. Press <kbd>/</kbd> to jump to search and <kbd>Esc</kbd> to clear it.
 - **Category filters** with live counts.
 - **A page for every guide** (`/guides/<slug>`), each with its own title, description, social preview image and HowTo structured data for search engines.
@@ -54,7 +55,9 @@ Open http://localhost:3000.
 1. On [vercel.com](https://vercel.com), choose **Add New → Project** and import this repository.
 2. Keep the default settings and click **Deploy**.
 
-No environment variables are needed: the site reads its own Vercel URL for links and the sitemap. To use a custom domain, set `NEXT_PUBLIC_SITE_URL` (for example `https://example.com`).
+For the chat assistant, add a free Gemini API key from [Google AI Studio](https://aistudio.google.com/apikey): Project → Settings → Environment Variables → `GEMINI_API_KEY`. Without it, everything else works and the chat politely says it isn't set up. To test locally, put `GEMINI_API_KEY=your-key` in a `.env.local` file (git-ignored, never commit it).
+
+The site reads its own Vercel URL for links and the sitemap. To use a custom domain, set `NEXT_PUBLIC_SITE_URL` (for example `https://example.com`).
 
 ---
 
