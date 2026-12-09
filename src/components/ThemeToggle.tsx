@@ -2,13 +2,14 @@
 
 import { useId } from "react";
 import { useTheme } from "./ThemeProvider";
+import { dict, type Lang } from "@/data/i18n";
 
 /** One SVG that morphs sun ⇄ moon with CSS transitions (see globals.css). */
-export function ThemeToggle() {
+export function ThemeToggle({ lang }: { lang: Lang }) {
   const { theme, toggleTheme } = useTheme();
   const isDark = theme === "dark";
   const maskId = useId();
-  const label = isDark ? "Switch to day theme" : "Switch to night theme";
+  const label = isDark ? dict[lang].toDay : dict[lang].toNight;
 
   return (
     <button

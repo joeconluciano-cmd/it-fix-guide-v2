@@ -1,7 +1,8 @@
 import { CopyButton } from "./CopyButton";
+import type { Lang } from "@/data/i18n";
 
 /** Renders a step; `backticked` parts become code with a Copy button. */
-export function StepText({ text }: { text: string }) {
+export function StepText({ text, lang }: { text: string; lang: Lang }) {
   const parts = text.split(/`([^`]+)`/);
   return (
     <>
@@ -11,7 +12,7 @@ export function StepText({ text }: { text: string }) {
             <code className="rounded-md border border-line bg-surface-strong px-2 py-0.5 font-mono text-[0.9em]">
               {part}
             </code>
-            <CopyButton value={part} />
+            <CopyButton value={part} lang={lang} />
           </span>
         ) : (
           part

@@ -1,8 +1,9 @@
 "use client";
 
 import { Printer } from "lucide-react";
+import { dict, type Lang } from "@/data/i18n";
 
-export function PrintButton() {
+export function PrintButton({ lang }: { lang: Lang }) {
   return (
     <button
       type="button"
@@ -10,7 +11,7 @@ export function PrintButton() {
       className="no-print flex cursor-pointer items-center gap-1.5 rounded-full border border-line px-3.5 py-1.5 text-sm font-medium transition-colors hover:bg-fg/10"
     >
       <Printer className="size-4" aria-hidden="true" />
-      Print
+      {dict[lang].print}
     </button>
   );
 }

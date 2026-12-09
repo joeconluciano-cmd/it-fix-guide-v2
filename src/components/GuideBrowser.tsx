@@ -3,13 +3,15 @@
 import Link from "next/link";
 import { useDeferredValue, useEffect, useMemo, useRef, useState } from "react";
 import { ArrowRight, Search, X } from "lucide-react";
-import { categories, guides, type Category } from "@/data/guides";
-import { site } from "@/data/site";
+import { categories, localizeGuides, type Category } from "@/data/guides";
+import { dict, localePath, type Lang } from "@/data/i18n";
 import { matchesGuide, matchingStep, queryWords } from "@/lib/search";
 import { categoryIcon } from "./categoryIcons";
 import { Highlight } from "./Highlight";
 
-export function GuideBrowser() {
+export function GuideBrowser({ lang }: { lang: Lang }) {
+  const t = dict[lang];
+  const guides = useMemo(() => localizeGuides(lang), [lang]);
   const [query, setQuery] = useState("");
   const [category, setCategory] = useState<Category | "All">("All");
   const inputRef = useRef<HTMLInputElement>(null);
@@ -18,7 +20,7 @@ export function GuideBrowser() {
 
   const results = useMemo(
     () => guides.filter((g) => (category === "All" || g.category === category) && matchesGuide(g, words)),
-    [category, words],
+    [guides, category, words],
   );
 
   // "/" jumps to search from anywhere (like GitHub / YouTube).
@@ -42,7 +44,7 @@ export function GuideBrowser() {
     <div id="guides" className="scroll-mt-24">
       <div className="rise mx-auto max-w-2xl" style={{ "--d": "200ms" } as React.CSSProperties}>
         <label htmlFor="search" className="sr-only">
-          Search guides
+          {t.searchLabel}
         </label>
         <div className="glass group flex items-center gap-3 rounded-2xl px-4 shadow-xl shadow-black/5 focus-within:ring-2 focus-within:ring-link">
           <Search className="size-5 shrink-0 text-muted" aria-hidden="true" />
@@ -57,7 +59,7 @@ export function GuideBrowser() {
             onKeyDown={(e) => {
               if (e.key === "Escape") setQuery("");
             }}
-            placeholder={site.searchPlaceholder}
+            placeholder={t.searchPlaceholder}
             aria-describedby="result-count"
             className="h-14 w-full bg-transparent text-lg text-fg outline-none placeholder:text-muted/80 [&::-webkit-search-cancel-button]:hidden"
           />
@@ -68,7 +70,7 @@ export function GuideBrowser() {
                 setQuery("");
                 inputRef.current?.focus();
               }}
-              aria-label="Clear search"
+              aria-label={t.clearSearch}
               className="grid size-8 shrink-0 cursor-pointer place-items-center rounded-full text-muted hover:bg-fg/10 hover:text-fg"
             >
               <X className="size-4" aria-hidden="true" />
@@ -86,7 +88,7 @@ export function GuideBrowser() {
 
       <div
         role="group"
-        aria-label="Filter by category"
+        aria-label={t.filterLabel}
         className="rise mx-auto mt-5 flex max-w-3xl flex-wrap justify-center gap-2"
         style={{ "--d": "280ms" } as React.CSSProperties}
       >
@@ -106,7 +108,7 @@ export function GuideBrowser() {
               }`}
             >
               {Icon && <Icon className="size-3.5" aria-hidden="true" />}
-              {c}
+              {c === "All" ? t.all : t.categories[c]}
               <span className={active ? "opacity-75" : "text-muted"}>{countFor(c)}</span>
             </button>
           );
@@ -114,7 +116,7 @@ export function GuideBrowser() {
       </div>
 
       <p id="result-count" className="sr-only" aria-live="polite">
-        {results.length} {results.length === 1 ? "guide" : "guides"} found
+        {t.found(results.length)}
       </p>
 
       {results.length > 0 ? (
@@ -125,12 +127,12 @@ export function GuideBrowser() {
             return (
               <li key={g.slug}>
                 <Link
-                  href={`/guides/${g.slug}`}
+                  href={localePath(lang, `/guides/${g.slug}`)}
                   className="glass group flex h-full flex-col rounded-3xl p-5 transition duration-300 hover:-translate-y-1 hover:shadow-2xl hover:shadow-black/10"
                 >
                   <span className="flex items-center gap-2 text-xs font-semibold tracking-wider text-gold uppercase">
                     <Icon className="size-4" aria-hidden="true" />
-                    {g.category}
+                    {t.categories[g.category]}
                   </span>
                   <span className="mt-3 text-lg leading-snug font-semibold">
                     <Highlight text={g.title} words={words} />
@@ -140,10 +142,10 @@ export function GuideBrowser() {
                       <Highlight text={step.replace(/`/g, "")} words={words} />
                     </span>
                   ) : (
-                    <span className="mt-2 text-sm text-muted">{g.steps.length} steps to try</span>
+                    <span className="mt-2 text-sm text-muted">{t.stepsToTry(g.steps.length)}</span>
                   )}
                   <span className="mt-auto flex items-center gap-1 pt-4 text-sm font-medium text-link">
-                    Open guide
+                    {t.openGuide}
                     <ArrowRight className="size-4 transition-transform group-hover:translate-x-1" aria-hidden="true" />
                   </span>
                 </Link>
@@ -153,7 +155,7 @@ export function GuideBrowser() {
         </ul>
       ) : (
         <div className="glass mx-auto mt-10 max-w-md rounded-3xl p-8 text-center">
-          <p className="font-medium">{site.emptyState}</p>
+          <p className="font-medium">{t.emptyState}</p>
           <button
             type="button"
             onClick={() => {
@@ -162,7 +164,7 @@ export function GuideBrowser() {
             }}
             className="mt-4 cursor-pointer rounded-full bg-primary px-5 py-2 text-sm font-medium text-on-primary"
           >
-            Show all guides
+            {t.showAll}
           </button>
         </div>
       )}

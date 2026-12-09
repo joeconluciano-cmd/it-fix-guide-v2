@@ -2,9 +2,11 @@
 
 import { useState } from "react";
 import { ThumbsDown, ThumbsUp } from "lucide-react";
+import { dict, type Lang } from "@/data/i18n";
 
 /** "Did this fix it?" — "No" points the visitor to the escalation card. */
-export function FixPrompt({ escalateId }: { escalateId: string }) {
+export function FixPrompt({ escalateId, lang }: { escalateId: string; lang: Lang }) {
+  const t = dict[lang];
   const [answer, setAnswer] = useState<"yes" | "no" | null>(null);
 
   const onNo = () => {
@@ -21,11 +23,7 @@ export function FixPrompt({ escalateId }: { escalateId: string }) {
   return (
     <div className="no-print glass flex flex-col items-start gap-3 rounded-2xl p-4 sm:flex-row sm:items-center sm:justify-between sm:p-5">
       <p className="font-medium" aria-live="polite">
-        {answer === "yes"
-          ? "Great, glad it's fixed! 🎉"
-          : answer === "no"
-            ? "Sorry it's still not working. Here's when to ask IT for help."
-            : "Did this fix it?"}
+        {answer === "yes" ? t.yesMessage : answer === "no" ? t.noMessage : t.fixQuestion}
       </p>
       {answer === null && (
         <div className="flex gap-2">
@@ -34,14 +32,14 @@ export function FixPrompt({ escalateId }: { escalateId: string }) {
             onClick={() => setAnswer("yes")}
             className="flex cursor-pointer items-center gap-1.5 rounded-full bg-primary px-4 py-2 text-sm font-medium text-on-primary"
           >
-            <ThumbsUp className="size-4" aria-hidden="true" /> Yes
+            <ThumbsUp className="size-4" aria-hidden="true" /> {t.yes}
           </button>
           <button
             type="button"
             onClick={onNo}
             className="flex cursor-pointer items-center gap-1.5 rounded-full border border-line px-4 py-2 text-sm font-medium hover:bg-fg/10"
           >
-            <ThumbsDown className="size-4" aria-hidden="true" /> No, still broken
+            <ThumbsDown className="size-4" aria-hidden="true" /> {t.no}
           </button>
         </div>
       )}

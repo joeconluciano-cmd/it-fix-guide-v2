@@ -3,9 +3,11 @@
 import { useState } from "react";
 import { Check, RotateCcw } from "lucide-react";
 import { StepText } from "./StepText";
+import { dict, type Lang } from "@/data/i18n";
 
 /** Numbered steps the visitor can tick off as they go. */
-export function StepChecklist({ steps }: { steps: string[] }) {
+export function StepChecklist({ steps, lang }: { steps: string[]; lang: Lang }) {
+  const t = dict[lang];
   const [done, setDone] = useState<boolean[]>(() => steps.map(() => false));
   const count = done.filter(Boolean).length;
   const pct = Math.round((count / steps.length) * 100);
@@ -16,7 +18,7 @@ export function StepChecklist({ steps }: { steps: string[] }) {
         <div
           className="h-2 flex-1 overflow-hidden rounded-full bg-fg/10"
           role="progressbar"
-          aria-label="Steps done"
+          aria-label={t.progressLabel}
           aria-valuemin={0}
           aria-valuemax={steps.length}
           aria-valuenow={count}
@@ -24,7 +26,7 @@ export function StepChecklist({ steps }: { steps: string[] }) {
           <div className="h-full rounded-full bg-glow transition-[width] duration-500" style={{ width: `${pct}%` }} />
         </div>
         <span className="text-sm text-muted tabular-nums">
-          {count}/{steps.length} done
+          {count}/{steps.length} {t.done}
         </span>
         {count > 0 && (
           <button
@@ -33,7 +35,7 @@ export function StepChecklist({ steps }: { steps: string[] }) {
             className="flex cursor-pointer items-center gap-1 rounded-full px-2 py-1 text-sm text-muted hover:bg-fg/10 hover:text-fg"
           >
             <RotateCcw className="size-3.5" aria-hidden="true" />
-            Reset
+            {t.reset}
           </button>
         )}
       </div>
@@ -63,8 +65,10 @@ export function StepChecklist({ steps }: { steps: string[] }) {
                   {checked ? <Check className="size-4" strokeWidth={3} /> : i + 1}
                 </span>
                 <span className={`pt-1 leading-relaxed ${checked ? "line-through decoration-muted/60" : ""}`}>
-                  <span className="sr-only">Step {i + 1}: </span>
-                  <StepText text={step} />
+                  <span className="sr-only">
+                    {t.step} {i + 1}:{" "}
+                  </span>
+                  <StepText text={step} lang={lang} />
                 </span>
               </label>
             </li>
