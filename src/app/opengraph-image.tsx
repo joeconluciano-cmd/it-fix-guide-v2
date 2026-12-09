@@ -1,15 +1,11 @@
-import { guides } from "@/data/guides";
-import { site } from "@/data/site";
-import { ogCard, ogSize } from "@/lib/ogCard";
+import { dict } from "@/data/i18n";
+import { ogSize } from "@/lib/ogCard";
+import { homeOg } from "@/lib/ogImages";
 
-export const alt = site.title;
+export const alt = dict.en.title;
 export const size = ogSize;
 export const contentType = "image/png";
 
 export default function Image() {
-  return ogCard({
-    eyebrow: site.name,
-    title: site.heading,
-    footer: `${guides.length} step-by-step guides · by ${site.author}`,
-  });
+  return homeOg("en");
 }

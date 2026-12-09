@@ -1,6 +1,6 @@
-import { getGuide, guides } from "@/data/guides";
-import { site } from "@/data/site";
-import { ogCard, ogSize } from "@/lib/ogCard";
+import { guides } from "@/data/guides";
+import { ogSize } from "@/lib/ogCard";
+import { guideOg } from "@/lib/ogImages";
 
 export const alt = "IT Fix Guide step-by-step fix";
 export const size = ogSize;
@@ -11,11 +11,5 @@ export function generateStaticParams() {
 }
 
 export default async function Image({ params }: { params: Promise<{ slug: string }> }) {
-  const { slug } = await params;
-  const guide = getGuide(slug);
-  return ogCard({
-    eyebrow: `${site.name} · ${guide?.category ?? "Guide"}`,
-    title: guide?.title ?? site.heading,
-    footer: guide ? `${guide.steps.length} steps to try, and when to ask IT for help` : site.lead,
-  });
+  return guideOg("en", (await params).slug);
 }
